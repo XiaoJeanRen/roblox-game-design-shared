@@ -1,0 +1,29 @@
+filters:
+  and:
+    - file.inFolder("Assets")
+views:
+  - type: table
+    name: All assets
+    order:
+      - file.name
+      - status
+      - project
+      - method
+      - tool
+      - difficulty
+      - faces
+      - cleanup-minutes
+      - rating
+      - asset-id
+      - date
+  - type: table
+    name: Open
+    filters:
+      and:
+        - status != "in-game"
+        - status != "rejected"
+    order:
+      - file.name
+      - status
+      - project
+      - date

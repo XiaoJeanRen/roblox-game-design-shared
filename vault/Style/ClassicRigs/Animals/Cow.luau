@@ -1,0 +1,47 @@
+-- Cow (v3, 2026-11-26): Quadruped template, refined against classic-animal-ref-05 / 06.
+-- Reference traits: light blue-white body about 5 studs long, leg length = body height, white / navy / pink legs,
+-- big head carried high, light snout with a pink nose block as wide as the head, black eyes with a glint,
+-- grey horns out then up, pink ear triangles, brown collar with a gold bell, stepped black patches, bevelled edges.
+return {
+	archetype = "Quadruped",
+	name = "Cow",
+	scale = 1.2,
+	bevel = 0.12,
+	palette = { base = "DCEAFA", black = "141B2B", pink = "F2C4E0", dpink = "D873B0", horn = "CBD6E2", strap = "8A4B2A", gold = "F2C230", white = "FFFFFF", hoof = "F2C4E0" },
+	body = { len = 4.2, w = 2.5, h = 2.6 },
+	leg = { len = 2.4, thick = 1.0, depth = 1.05, hoofH = 0.5, sock = { h = 0.9, color = "black" } },
+	neck = { len = 1.4, w = 1.9, d = 1.9, angle = 60, at = 0.2 },
+	head = { w = 2.3, h = 2.1, len = 1.8, pitch = 0, up = 0.05, fwd = 0.25, muzzle = { w = 2.0, h = 1.2, len = 0.9, v = -0.25, sink = 0.3 } },
+	tail = { len = 2.2, thick = 0.3, angle = 12, tuft = { thick = 0.5, len = 0.7, color = "black" } },
+	add = {
+		Body = {
+			{ "box", { 1.5, 1.5, 0.14 }, on = "body", face = "right", uv = { -0.3, 0.25 }, sink = 0.07, color = "black" },
+			{ "box", { 0.9, 0.9, 0.18 }, on = "body", face = "right", uv = { -0.05, -0.15 }, sink = 0.07, color = "black" },
+			{ "box", { 0.6, 0.7, 0.14 }, on = "body", face = "right", uv = { 0.55, 0.5 }, sink = 0.07, color = "black" },
+			{ "box", { 1.2, 1.3, 0.14 }, on = "body", face = "left", uv = { 0.35, 0.2 }, sink = 0.07, color = "black" },
+			{ "box", { 0.8, 0.8, 0.18 }, on = "body", face = "left", uv = { 0.1, -0.25 }, sink = 0.07, color = "black" },
+			{ "box", { 0.7, 0.6, 0.14 }, on = "body", face = "left", uv = { -0.6, 0.45 }, sink = 0.07, color = "black" },
+			{ "box", { 1.3, 1.2, 0.14 }, on = "body", face = "top", uv = { 0.3, -0.3 }, sink = 0.07, color = "black" },
+			{ "box", { 1.1, 1.0, 0.5 }, on = "body", face = "bottom", uv = { 0, -0.5 }, sink = 0.1, color = "pink" },
+		},
+		Neck = {
+			{ "box", { 2.06, 0.3, 2.06 }, { 0, 0.3, 0 }, "strap", rel = "neck" },
+			{ "cyl", { 0.7, 0.5 }, on = "neck", face = "front", uv = { 0, -0.15 }, sink = 0.1, color = "gold", mat = "smooth" },
+			{ "cyl", { 0.9, 0.16 }, on = "neck", face = "front", uv = { 0, -0.15 }, sink = -0.32, color = "gold", mat = "smooth" },
+			{ "ball", { 0.26 }, on = "neck", face = "front", uv = { 0, -0.15 }, sink = -0.42, color = "black", mat = "smooth" },
+		},
+		Head = {
+			{ "box", { 2.3, 1.5, 0.7 }, on = "muzzle", face = "front", uv = { 0, -0.63 }, sink = 0.15, color = "pink", mat = "smooth", name = "nose", bevel = 0.12 },
+			{ "box", { 0.3, 0.3, 0.08 }, on = "nose", face = "front", uv = { 0.4, 0.3 }, color = "dpink", mat = "smooth", mirror = true },
+			{ "box", { 1.3, 0.1, 0.08 }, on = "nose", face = "front", uv = { 0, -0.55 }, color = "dpink", mat = "smooth" },
+			{ "box", { 0.55, 0.7, 0.1 }, on = "skull", face = "front", uv = { 0.5, 0.6 }, color = "black", mat = "smooth", name = "eye", mirror = true },
+			{ "box", { 0.18, 0.18, 0.06 }, on = "eye", face = "front", uv = { -0.4, 0.45 }, color = "white", mat = "smooth", mirror = true },
+			{ "box", { 0.45, 0.45, 1.2 }, on = "skull", face = "right", uv = { 0, 0.8 }, sink = 0.2, color = "horn", mat = "smooth", name = "horn", mirror = true },
+			{ "box", { 0.4, 0.4, 0.7 }, on = "horn", face = "top", uv = { 0.7, 0 }, sink = 0.15, rot = { 0, 0, -30 }, color = "horn", mat = "smooth", name = "horn2", mirror = true },
+			{ "box", { 0.28, 0.28, 0.5 }, on = "horn2", face = "top", uv = { 0.2, 0 }, sink = 0.1, color = "white", mat = "smooth", mirror = true },
+			{ "box", { 0.2, 0.8, 0.8 }, on = "skull", face = "right", uv = { -0.2, 0.2 }, sink = 0.4, rot = { 0, 0, 45 }, color = "pink", mirror = true },
+		},
+		LegF = { { "box", { 0.08, 0.36, 0.06 }, on = "hoof", face = "front", uv = { 0, 0 }, color = "dpink", mat = "smooth" } },
+		LegB = { { "box", { 0.08, 0.36, 0.06 }, on = "hoof", face = "front", uv = { 0, 0 }, color = "dpink", mat = "smooth" } },
+	},
+}
