@@ -297,7 +297,7 @@ Rules that the sheets show and the template does not say loudly enough:
   is also the collection (`ExampleBiped_Parts`), the export (`ExampleBiped_v1.fbx`) and the model name in the
   game's model folder.
 - The script's first lines: a comment with row, tier, body type, signature feature and the sheet's path;
-  then `exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())`; then
+  then `exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())`; then
   `start("<Name>", final_scale=1.0, seed=<a number no other script uses>, merge=...)`; then the palette.
 - The script ends with `objs = rig.build()`, `show_only("<Name>_Parts")`, `RES = report(objs)`, the walk checks,
   and a `DEV` list printing every place it departs from the sheet.

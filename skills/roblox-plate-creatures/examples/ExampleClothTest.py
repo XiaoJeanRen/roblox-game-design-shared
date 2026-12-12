@@ -9,7 +9,7 @@
 #     or random height per brick. Contrast lives ACROSS bands (tone, a step, a dark gap, a crossing).
 #   - a torn band leaves a narrow frayed stub at each cut; loose ends start on a band and hang straight down.
 # The cloth is kind "smooth" in its own mesh (merge="keep_smooth") so Studio can show it smooth or with studs.
-exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())
+exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())
 
 start("ClothTest", final_scale=1.0, seed=7, merge="keep_smooth")
 CLOTH = "smooth"

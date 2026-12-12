@@ -2,7 +2,7 @@
 # with the roblox-plate-creatures skill. One bone ("Handle"), written at true size: every number is a stud.
 # The staff stands upright along z, its foot on the ground at z = 0; the hand grips it at GRIP_Z.
 # Signature feature: a horned skull that cradles a gem. One accent colour: purple (the cast's colour).
-exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())
+exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())
 start("ExampleStaff", final_scale=1.0)
 
 BONE = ["2B2118", "4A3A2C", "6E5A42", "97815C", "C4B28A"]  # dark -> light

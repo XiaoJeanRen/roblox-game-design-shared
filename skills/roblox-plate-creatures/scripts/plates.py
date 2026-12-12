@@ -1,5 +1,5 @@
 # Plate builder: creatures made of many small boxes ("plates"), built in Blender by script for Roblox.
-#   exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())    (inside Blender, through Blender MCP)
+#   exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())    (inside Blender, through Blender MCP)
 # A creature is a set of bones; each bone collects boxes ("plates") into up to three meshes by surface kind:
 #   studs  -> stud texture in Studio (UVs: 1 UV unit = 1 stud, laid out per plate face, so studs follow each plate)
 #   smooth -> no studs (horns, teeth, claws)

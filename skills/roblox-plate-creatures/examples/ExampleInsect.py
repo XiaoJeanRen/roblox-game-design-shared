@@ -8,7 +8,7 @@
 # Insect rig: each leg is ONE animated bone (swing about the vertical axis, lift about the forward axis at the
 # hip); segments 2 and 3 are pieces welded to it. Written at TRUE size (1 unit = 1 stud).
 # Coordinates: x sideways, f forward, z up; s = +1 = creature's LEFT.
-exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())
+exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())
 
 start("ExampleInsect", final_scale=1.0, seed=12, merge=False)
 

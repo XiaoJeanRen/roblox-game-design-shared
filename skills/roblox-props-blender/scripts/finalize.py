@@ -11,7 +11,7 @@ FIT = None                         # None = keep size; (x, y, z) studs = uniform
 SAVE = True
 # ----------------
 
-here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.expanduser(r"~\.claude\skills\roblox-props-blender\scripts")
+here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.join(os.environ.get("ROBLOX_SKILLS") or os.path.expanduser(r"~\.claude\skills"), "roblox-props-blender", "scripts")
 if bpy.context.mode != "OBJECT": bpy.ops.object.mode_set(mode="OBJECT")
 src = open(os.path.join(here, "bake_palette.py"), encoding="utf-8").read()
 src = (src.replace('PARTS_COLLECTION = "Generator_Parts"', f'PARTS_COLLECTION = "{PARTS_COLLECTION}"')

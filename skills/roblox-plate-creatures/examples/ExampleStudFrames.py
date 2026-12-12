@@ -1,6 +1,6 @@
 # Stud-look sample: every turned group of plates is its own piece with a turned frame, so the Studio stud
 # material lines up with each group. Useful to re-check the stud behaviour after an engine or Blender update.
-exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())
+exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())
 
 BONE = ["5A4A3A", "8A7658", "B8A57E", "E8DCC0"]
 c = lambda i: BONE[i % 4]

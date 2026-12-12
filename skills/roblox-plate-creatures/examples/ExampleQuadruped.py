@@ -5,7 +5,7 @@
 # Written at TRUE size (final_scale 1.0, 1 unit = 1 stud): at 8 studs the plate size against the fixed 1-stud stud
 # texture is the design limit, so numbers here are real studs.
 # Coordinates: x = sideways, f = forward, z = up. s = +1 is Blender +x = the creature's LEFT.
-exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())
+exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())
 
 start("ExampleQuadruped", final_scale=1.0, seed=7)
 

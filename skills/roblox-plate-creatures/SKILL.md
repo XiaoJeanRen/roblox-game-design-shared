@@ -165,7 +165,7 @@ collection, so running it in this file leaves the others alone. Details: `refere
 A new game gets its own single file with the same layout.
 
 ```python
-exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())
+exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())
 start("ExampleQuadruped", final_scale=1.0, merge=True)   # merge: section "Commons" below
 
 BONE = ["241A14", "45352A", "6B573D", "97815A", "C9B88E"]   # dark -> light

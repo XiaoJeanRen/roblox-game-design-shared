@@ -2,7 +2,7 @@
 # built by a builder session from that sheet). Common row, Biped, merged. ~11.1 studs tall, round wooden shield on the left arm (signature),
 # notched rusty sword in the right hand. Numbers are studs at final size; x sideways (+x = creature's left),
 # f forward, z up. Limb parts are written for the left side and mirrored with MIR.
-exec(open(__import__("os").path.expanduser("~/.claude/skills/roblox-plate-creatures/scripts/plates.py")).read())
+exec(open(__import__("os").path.join(__import__("os").environ.get("ROBLOX_SKILLS") or __import__("os").path.expanduser("~/.claude/skills"), "roblox-plate-creatures", "scripts", "plates.py")).read())
 
 start("ExampleBiped", final_scale=1.0, seed=14, merge=True)
 

@@ -1,19 +1,25 @@
-# Shared Roblox skills for Claude Code
+# Shared Roblox skills
 
-Six Claude Code skills for making Roblox games with Studio MCP, Blender MCP and Figma MCP. They work together
-with the Roblox-Game-Design Obsidian vault (shared separately): the skills are the route, the vault holds the
-rules, style notes and builder code.
+Six skills for making Roblox games with Studio MCP, Blender MCP and Figma MCP. Each folder holds a `SKILL.md`
+(the method, step by step) plus the scripts, references and examples it uses. They work together with the
+knowledge base in `../vault`: the skills are the route, the vault holds the rules, style notes and builder code.
+
+They were written as Claude Code skills. Other AI tools can use them too: see `../SETUP.md`, step 4 and
+"Parts written for Claude Code".
 
 ## Install
 
-1. Copy each skill folder into your Claude Code skills folder, `~/.claude/skills/` (on Windows
-   `%USERPROFILE%\.claude\skills\`), so you get for example `~/.claude/skills/roblox-ui/SKILL.md`. Copy the folders
-   whole: scripts, references, examples and images are used by the skills. Do not copy `README.md` or
-   `_SKILLS-REPORT.md`.
-2. Put your copy of the vault anywhere you like and set the environment variable `ROBLOX_VAULT` to its root folder
-   (the folder that holds `AI Guide.md`):
+1. Choose the skills folder and set the environment variable `ROBLOX_SKILLS` to it:
+   - A tool with a skills feature that loads `SKILL.md` folders (Claude Code: `~/.claude/skills/`, on Windows
+     `%USERPROFILE%\.claude\skills\`): copy each skill folder there, whole, so you get for example
+     `~/.claude/skills/roblox-ui/SKILL.md`. Do not copy this `README.md`.
+   - Any other tool: leave the folders here and set `ROBLOX_SKILLS` to this `skills` folder; the AI reads the
+     matching `SKILL.md` before each kind of work (the instruction file lists when).
+   Where a skill's text says `~/.claude/skills/...`, it means this folder. Scripts look in `ROBLOX_SKILLS` first
+   and fall back to `~/.claude/skills`.
+2. Set the environment variable `ROBLOX_VAULT` to the vault's root folder (the folder that holds `AI Guide.md`):
    - Windows (PowerShell, once): `[Environment]::SetEnvironmentVariable("ROBLOX_VAULT", "X:\path\to\vault", "User")`,
-     then restart Claude Code.
+     then restart your AI tool and Blender.
    - macOS / Linux: `export ROBLOX_VAULT="$HOME/path/to/vault"` in your shell profile.
    In the skills, `<vault>` means that folder. `scripts/rig_serve.mjs` stops with an error if `ROBLOX_VAULT` is unset.
 3. Optional settings, only for the skills that use them:

@@ -43,7 +43,12 @@ current commit first, then reset `main` to `origin/main` after fetching.)
 9. **Skills.** For each folder in `skills/`: compare it with the installed copy in `~/.claude/skills/<name>`.
    - Installed copy equals the previous shared version (no member edits): replace it with the new one.
    - The member edited the installed copy: merge by the same KIND rules, and tell them which files you merged.
+   If the member's tool has no skills feature and `ROBLOX_SKILLS` points at `<repo>/skills`, the merge in
+   step 5 already updated them: nothing to copy.
    Also do what the CHANGELOG lists under "Action for members".
+   **Instruction file.** If the CHANGELOG lists a change to `templates/agent-instructions.md`, compare it with
+   the member's own instruction file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, ...; `SETUP.md` step 5) and
+   carry the change in by hand. Show the member what you add or change; never overwrite their own rules.
 10. **Report** to the member, short: the new version; what was taken; what of theirs was kept; what you
     merged by hand (file by file, one line each); anything they must do themself; anything left undecided.
 
